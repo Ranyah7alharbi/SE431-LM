@@ -1,7 +1,4 @@
 """
-SE431 - Phase 3 - Refactoring
-Main entry point. UI only.
-Switch DB by changing DB_TYPE below.
 
 Changes from Phase 2:
   R6  _read_ids() extracts the repeated member-ID / book-ID input
@@ -13,22 +10,22 @@ from repository3 import make_repository
 from service import LibraryService
 
 
-# ══════════════════════════════════════════════════════════
+
 # CONFIG — change ONE line to switch DB
-# ══════════════════════════════════════════════════════════
+
 DB_TYPE = "sqlite"        # ← change to "postgres" to switch
 
 SQLITE_PATH = "library_phase2B_MR02.db"
 PG_CONN_STR = "postgresql://user:pass@localhost:5432/library"
 
 
-# ══════════════════════════════════════════════════════════
-# R6: shared input helper — avoids duplicating the two-line
+
+# R6: avoids duplicating the two-line
 #     member/book read in both borrow and return branches.
-# ══════════════════════════════════════════════════════════
+
 def _read_ids():
     """
-    Read a member ID (string) and a book ID (integer) from stdin.
+    Read a member ID  and a book ID  from stdin.
     Returns (member_id, book_id), or (None, None) on invalid book ID.
     """
     member = input("Member ID: ").strip()
@@ -40,9 +37,9 @@ def _read_ids():
     return member, book
 
 
-# ══════════════════════════════════════════════════════════
+
 # UI
-# ══════════════════════════════════════════════════════════
+
 def main():
     repo = make_repository(
         DB_TYPE,

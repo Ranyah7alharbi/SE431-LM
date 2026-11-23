@@ -14,11 +14,11 @@ class LibraryService:
     def __init__(self, repo):
         self.repo = repo
 
-    # ══════════════════════════════════════════════════════
+
     # Borrow
     # R1: borrow() was long, so every check is now its own method.
     # Each check returns an error message, or None if it is OK.
-    # ══════════════════════════════════════════════════════
+
     def borrow(self, member_id, book_id):
         error = self.check_member(member_id)
         if error:
@@ -65,9 +65,9 @@ class LibraryService:
                               today.isoformat(), due.isoformat())
         return due
 
-    # ══════════════════════════════════════════════════════
+
     # Return
-    # ══════════════════════════════════════════════════════
+
     def return_book(self, member_id, book_id):
         loan = self.repo.find_active_loan(member_id, book_id)
         if not loan:
@@ -83,8 +83,8 @@ class LibraryService:
             msg += f" — Fine: {fine}"
         return True, msg
 
-    # ══════════════════════════════════════════════════════
+
     # Search
-    # ══════════════════════════════════════════════════════
+
     def search_books(self, text):
         return self.repo.search_books(text)

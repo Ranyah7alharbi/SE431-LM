@@ -1,27 +1,21 @@
 """
 SE431 - Phase 3 - Refactoring
-Repository layer: abstracts DB access. Interchangeable implementations.
+Repository layer: the only place that accesses the database.
 
-Changes from Phase 2:
-  R3  find_member / find_book / find_active_loan now return model objects
-      (Member, Book, Loan) instead of plain dicts.
-  R5  borrow_copy(member_id, book_id) and return_copy(member_id, book_id)
-      perform both DB writes inside a single atomic transaction; a failure
-      in either write triggers an automatic rollback so the DB is never
-      left in a half-updated state.
+R3: find_member, find_book and find_active_loan return
+    Member, Book and Loan objects instead of dicts.
+R5: borrow_copy and return_copy save both DB writes in one
+    transaction; if one fails, rollback cancels both.
 
-IMPORTANT:
-- setup_schema() creates tables ONLY (no data).
-- seed_sample_data() populates sample data (call manually for first-run tests).
-- Migration must run BEFORE starting the system to move legacy data.
+Note: run migrate.py before starting the system.
 """
 
 from abc import ABC, abstractmethod
 from models import Member, Book, Loan # R3: import model classes
 
-# ══════════════════════════════════════════════════════════
+
 # Interface
-# ══════════════════════════════════════════════════════════
+
 class LibraryRepository(ABC):
 
     # ---- Queries ----
@@ -74,9 +68,9 @@ class LibraryRepository(ABC):
     def close(self): ...
 
 
-# ══════════════════════════════════════════════════════════
+
 # SQLite Implementation
-# ══════════════════════════════════════════════════════════
+
 class SQLiteRepository(LibraryRepository):
 
     def __init__(self, path):
@@ -84,9 +78,9 @@ class SQLiteRepository(LibraryRepository):
         self.db = sqlite3.connect(path)
         self.db.execute("PRAGMA foreign_keys = ON")
 
-    # ══════════════════════════════════════════════════════
+
     # Schema — tables only, NO data
-    # ══════════════════════════════════════════════════════
+
     def setup_schema(self):
         c = self.db.cursor()
 
@@ -131,14 +125,11 @@ class SQLiteRepository(LibraryRepository):
 
         self.db.commit()
 
-    # ══════════════════════════════════════════════════════
+
     # Sample data — ONLY for first-run without migration
-    # ══════════════════════════════════════════════════════
+
     def seed_sample_data(self):
-        """
-        Populate sample data. Use ONLY if you're NOT running migration.
-        If you ran migrate.py, do NOT call this.
-        """
+
         c = self.db.cursor()
 
         c.execute("INSERT OR IGNORE INTO members VALUES ('S1','Ali','ACTIVE')")
@@ -164,9 +155,9 @@ class SQLiteRepository(LibraryRepository):
                 (book_id,)
             )
 
-    # ══════════════════════════════════════════════════════
+
     # Queries
-    # ══════════════════════════════════════════════════════
+
     # R3: returns Member object instead of a plain dict
     # so callers use member.status instead of member["status"]
     def find_member(self, member_id):
@@ -229,9 +220,9 @@ class SQLiteRepository(LibraryRepository):
         )
         return c.fetchall()
 
-    # ══════════════════════════════════════════════════════
+
     # Mutations (legacy — kept for compatibility)
-    # ══════════════════════════════════════════════════════
+
     def create_loan(self, member_id, copy_id, borrow_date, due_date):
         c = self.db.cursor()
         c.execute(
@@ -304,9 +295,9 @@ class SQLiteRepository(LibraryRepository):
     def close(self):
         self.db.close()
 
-# ══════════════════════════════════════════════════════════
+
 # PostgreSQL Implementation
-# ══════════════════════════════════════════════════════════
+
 class PostgresRepository(LibraryRepository):
 
     def __init__(self, conn_str):
@@ -491,9 +482,9 @@ class PostgresRepository(LibraryRepository):
 
     def close(self):
         self.db.close()
-# ══════════════════════════════════════════════════════════
+
 # Factory
-# ══════════════════════════════════════════════════════════
+
 def make_repository(db_type="sqlite", **kwargs):
     if db_type == "sqlite":
         path = kwargs.get("path", "library_phase2B_MR02.db")

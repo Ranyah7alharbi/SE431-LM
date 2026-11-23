@@ -11,9 +11,9 @@ import os
 import shutil
 
 
-# ══════════════════════════════════════════════════════════
+
 # Paths — all relative to this script's directory
-# ══════════════════════════════════════════════════════════
+
 BASE_DIR  = os.path.dirname(os.path.abspath(__file__))
 
 LEGACY_DB = os.path.join(BASE_DIR, "library.db")
@@ -21,18 +21,18 @@ NEW_DB    = os.path.join(BASE_DIR, "library_phase2B_MR02.db")
 BACKUP_DB = os.path.join(BASE_DIR, "library_phase2B_MR02.db.bak")
 
 
-# ══════════════════════════════════════════════════════════
+
 # Helper
-# ══════════════════════════════════════════════════════════
+
 def print_section(title):
     print(f"\n{'─' * 60}")
     print(f"  {title}")
     print(f"{'─' * 60}")
 
 
-# ══════════════════════════════════════════════════════════
+
 # Main Migration
-# ══════════════════════════════════════════════════════════
+
 def migrate():
     # ---- 1. Pre-checks ----
     print_section("1. PRE-CHECKS")
@@ -269,8 +269,8 @@ def migrate():
     dst.close()
 
 
-# ══════════════════════════════════════════════════════════
+
 # Entry point
-# ══════════════════════════════════════════════════════════
+
 if __name__ == "__main__":
     migrate()

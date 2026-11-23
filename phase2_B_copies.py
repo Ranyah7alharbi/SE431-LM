@@ -12,9 +12,9 @@ LOAN_DAYS = 14
 FINE_RATE = 1
 
 
-# ══════════════════════════════════════════════════════════
+
 # Setup — NEW SCHEMA
-# ══════════════════════════════════════════════════════════
+
 def setup():
     db = sqlite3.connect(DB)
     db.execute("PRAGMA foreign_keys = ON")
@@ -95,9 +95,9 @@ def _ensure_copies(cursor, book_id, count):
         )
 
 
-# ══════════════════════════════════════════════════════════
+
 # Search
-# ══════════════════════════════════════════════════════════
+
 def search_books(db, text):
     c = db.cursor()
     pat = "%" + text + "%"
@@ -125,9 +125,9 @@ def search_books(db, text):
     return rows
 
 
-# ══════════════════════════════════════════════════════════
+
 # Borrow
-# ══════════════════════════════════════════════════════════
+
 def borrow(db, member_id, book_id):
     c = db.cursor()
 
@@ -192,9 +192,9 @@ def borrow(db, member_id, book_id):
     return True
 
 
-# ══════════════════════════════════════════════════════════
+
 # Return
-# ══════════════════════════════════════════════════════════
+
 def return_book(db, member_id, book_id):
     c = db.cursor()
 
@@ -233,9 +233,9 @@ def return_book(db, member_id, book_id):
     return True
 
 
-# ══════════════════════════════════════════════════════════
+
 # Main
-# ══════════════════════════════════════════════════════════
+
 def main():
     db = setup()
 
